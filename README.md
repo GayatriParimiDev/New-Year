@@ -80,7 +80,7 @@ If you rename these questions, remove a field, or change the choice labels, upda
 
 ## Run locally
 
-Keep the HTML file and character PNGs together. The hero image lives in `assets/` for this README.
+Keep `index.html` and the three character PNGs together. The hero image lives in `assets/` for this README.
 
 From this folder, start a small local web server:
 
@@ -88,25 +88,36 @@ From this folder, start a small local web server:
 py -m http.server 8000
 ```
 
-Then open <http://localhost:8000/New%20Year%E2%80%99s%20Eve%20Party%20Invitation.html>.
+Then open <http://localhost:8000/>.
 
 The page uses Google Fonts for Sevillana lettering, so the font needs an internet connection. The rest of the page is plain HTML, CSS, JavaScript, and local image assets.
 
-## Publish the invitation
+## Deploy to Vercel
 
-This is a static site with no build command. Publish the HTML file and these three character images together in the same directory:
+The repository includes `vercel.json` with the project root as the static output directory and no build step. In Vercel, import this repository and use the repository root as the **Root Directory**. The site is plain HTML, CSS, and JavaScript, so no framework, install command, or build command is needed. Vercel serves `index.html` from the root.
+
+## Deploy to GitHub Pages
+
+The repository root is ready to publish. In GitHub, open **Settings → Pages**, choose **Deploy from a branch**, then select the `main` branch and `/ (root)` folder. Save the settings. GitHub Pages serves the root `index.html`; `.nojekyll` keeps the static files from going through Jekyll processing.
+
+## Files to publish
+
+This is a static site with no build command. Keep `index.html`, `vercel.json`, `.nojekyll`, and these three character images in the repository root:
 
 - `gayatri-cartoon.png`
 - `gayatri-happy.png`
 - `gayatri-sad.png`
 
-The `assets/new-year-hero.png` image is used by this README. After deploying, open the live site and submit a real test RSVP, then remove that test row from the response sheet if you do not want it counted.
+The `assets/new-year-hero.png` image is used by this README. The previous long HTML filename redirects to `index.html` for compatibility. After deploying, open the live site and submit a real test RSVP, then remove that test row from the response sheet if you do not want it counted.
 
 ## Project files
 
 ```text
 .
-├── New Year’s Eve Party Invitation.html   # Complete invitation site
+├── index.html                             # Deployment entry point and complete invitation site
+├── New Year’s Eve Party Invitation.html   # Redirect to index.html for compatibility
+├── vercel.json                            # Vercel static-site configuration
+├── .nojekyll                              # Publish raw static files on GitHub Pages
 ├── gayatri-cartoon.png                    # Idle and waving character pose
 ├── gayatri-happy.png                      # Happy jumping pose
 ├── gayatri-sad.png                        # Sad pose for the No screens
